@@ -8,7 +8,6 @@
 import XCTest
 @testable import Rickipedia
 
-@MainActor
 final class GetCharactersUseCaseTests: XCTestCase {
     
     func test_execute_returnsCharacters_andPassesParams() async throws {
@@ -21,7 +20,9 @@ final class GetCharactersUseCaseTests: XCTestCase {
         let key = "page:2|species:Human"
         repo.stubCharactersByKey[key] = expected
         
-        let sut = GetCharactersUseCase(repository: repo)
+        let sut: GetCharactersUseCase = await MainActor.run {
+            GetCharactersUseCase(repository: repo)
+        }
         
         // when
         let result = try await sut.execute(page: 2, species: "Human")
@@ -41,7 +42,9 @@ final class GetCharactersUseCaseTests: XCTestCase {
         let repo = CharactersRepositoryMock()
         repo.stubErrorForGetCharacters = TestError.failed
         
-        let sut = GetCharactersUseCase(repository: repo)
+        let sut: GetCharactersUseCase = await MainActor.run {
+            GetCharactersUseCase(repository: repo)
+        }
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await sut.execute(page: 1, species: nil)) { error in

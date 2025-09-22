@@ -5,7 +5,6 @@
 //  Created by Alexandru Jdanov on 17/9/25.
 //
 
-@MainActor
 struct GetCharactersUseCase {
     private let repository: CharactersRepository
     

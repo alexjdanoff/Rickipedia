@@ -8,7 +8,6 @@
 import XCTest
 @testable import Rickipedia
 
-@MainActor
 final class CharactersRepositoryMock: CharactersRepository {
     // MARK: - Tracing
     private(set) var invokedGetCharactersParams: [(page: Int, species: String?)] = []
