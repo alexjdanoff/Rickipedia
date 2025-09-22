@@ -8,7 +8,6 @@
 import XCTest
 @testable import Rickipedia
 
-@MainActor
 final class CharactersRepositoryTests: XCTestCase {
     
     // MARK: - Mocks
@@ -79,7 +78,9 @@ final class CharactersRepositoryTests: XCTestCase {
         // given
         let api = APIMock()
         let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        let repo: CharactersRepositoryImpl = await MainActor.run {
+            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        }
         
         let key = "characters_page_1_species_Human"
         let cached = [Fixtures.character(id: 1), Fixtures.character(id: 2)]
@@ -99,7 +100,9 @@ final class CharactersRepositoryTests: XCTestCase {
         // given
         let api = APIMock()
         let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        let repo: CharactersRepositoryImpl = await MainActor.run {
+            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        }
         
         let page = 2
         let species: String? = "Alien"
@@ -132,7 +135,9 @@ final class CharactersRepositoryTests: XCTestCase {
         api.stubErrorForList = TestError.network
         
         let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        let repo: CharactersRepositoryImpl = await MainActor.run {
+            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        }
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await repo.getCharacters(page: 1, species: nil)) { error in
@@ -144,7 +149,7 @@ final class CharactersRepositoryTests: XCTestCase {
     }
     
     // MARK: - getCharacter(id:)
-    
+    @MainActor
     func test_getCharacter_returnsFromCache_whenPresent() async throws {
         // given
         let api = APIMock()
@@ -165,6 +170,7 @@ final class CharactersRepositoryTests: XCTestCase {
         XCTAssertTrue(cache.saveCharacterKeys.isEmpty)
     }
     
+    @MainActor
     func test_getCharacter_fetchesFromAPI_andCaches_whenCacheMiss() async throws {
         // given
         let api = APIMock()
@@ -194,7 +200,9 @@ final class CharactersRepositoryTests: XCTestCase {
         api.stubErrorForDetails = TestError.network
         
         let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        let repo: CharactersRepositoryImpl = await MainActor.run {
+            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        }
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await repo.getCharacter(id: 99)) { error in

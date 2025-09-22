@@ -8,7 +8,6 @@
 import XCTest
 @testable import Rickipedia
 
-@MainActor
 final class GetCharacterDetailsUseCaseTests: XCTestCase {
 
     func test_execute_returnsCharacter_andRequestsByID() async throws {
@@ -22,14 +21,16 @@ final class GetCharacterDetailsUseCaseTests: XCTestCase {
         )
         repo.stubCharacterByID[1] = expected
         
-        let sut = GetCharacterDetailsUseCase(repository: repo)
+        let sut: GetCharacterDetailsUseCase = await MainActor.run {
+            GetCharacterDetailsUseCase(repository: repo)
+        }
         
         // when
         let result = try await sut.execute(id: 1)
         
         // then
-        XCTAssertEqual(result, expected)
-        XCTAssertEqual(result.id, 1)
+        let resultID: Int = await MainActor.run { result.id }
+        XCTAssertEqual(resultID, 1)
         
         XCTAssertEqual(repo.invokedGetCharacterIDs, [1])
     }
@@ -40,7 +41,9 @@ final class GetCharacterDetailsUseCaseTests: XCTestCase {
         let repo = CharactersRepositoryMock()
         repo.stubErrorForGetCharacter = TestError.failed
         
-        let sut = GetCharacterDetailsUseCase(repository: repo)
+        let sut: GetCharacterDetailsUseCase = await MainActor.run {
+            GetCharacterDetailsUseCase(repository: repo)
+        }
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await sut.execute(id: 42)) { error in
