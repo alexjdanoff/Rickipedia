@@ -8,12 +8,20 @@ let package = Package(
         .macOS(.v13)
     ],
     products: [
-        .library(name: "Networking", targets: ["Networking"])
+        .library(
+            name: "Networking",
+            targets: ["Networking"]
+        )
     ],
     targets: [
         .target(
             name: "Networking",
             path: "Sources/Networking"
+        ),
+        .testTarget(
+            name: "NetworkingTests",
+            dependencies: ["Networking"],
+            path: "Tests/NetworkingTests"
         )
     ]
 )
