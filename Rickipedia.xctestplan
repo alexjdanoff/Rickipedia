@@ -1,0 +1,30 @@
+{
+  "configurations" : [
+    {
+      "id" : "BC3E4B71-7914-43A3-BBB7-D39C8DDF0B31",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Rickipedia.xcodeproj",
+      "identifier" : "18A946F92E7AC61300E1163C",
+      "name" : "Rickipedia"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:Rickipedia.xcodeproj",
+        "identifier" : "18A947062E7AC61400E1163C",
+        "name" : "RickipediaTests"
+      }
+    }
+  ],
+  "version" : 1
+}
