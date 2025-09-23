@@ -19,14 +19,21 @@ final class CharactersListViewModelTests: XCTestCase {
         let vm = CharactersListViewModel(getCharactersUseCase: useCase)
         return (vm, repo)
     }
-
+    
+    private func makePage(_ characters: [Character]) -> CharactersPage {
+        CharactersPage(
+            info: PageInfo(count: characters.count, pages: 1, next: nil, prev: nil),
+            results: characters
+        )
+    }
+    
     func test_loadFirstPage_success_setsItems() async throws {
         // given
         let (vm, repo) = makeSUT()
-        repo.stubCharactersByKey["page:1|species:nil"] = [
+        repo.stubCharactersByKey["page:1|species:nil"] = makePage([
             Fixtures.character(id: 1, name: "Rick Sanchez"),
             Fixtures.character(id: 2, name: "Morty Smith")
-        ]
+        ])
         
         // when
         await vm.loadFirstPage()
@@ -52,8 +59,8 @@ final class CharactersListViewModelTests: XCTestCase {
     func test_pagination_appendsSecondPageOnThreshold() async throws {
         // given
         let (vm, repo) = makeSUT()
-        repo.stubCharactersByKey["page:1|species:nil"] = (1...10).map { Fixtures.character(id: $0) }
-        repo.stubCharactersByKey["page:2|species:nil"] = (11...15).map { Fixtures.character(id: $0) }
+        repo.stubCharactersByKey["page:1|species:nil"] = makePage((1...10).map { Fixtures.character(id: $0) })
+        repo.stubCharactersByKey["page:2|species:nil"] = makePage((11...15).map { Fixtures.character(id: $0) })
         
         // when
         await vm.loadFirstPage()
@@ -68,7 +75,9 @@ final class CharactersListViewModelTests: XCTestCase {
         // given
         let (vm, repo) = makeSUT()
         vm.selectedSpecies = .human
-        repo.stubCharactersByKey["page:1|species:Human"] = [Fixtures.character(id: 1)]
+        repo.stubCharactersByKey["page:1|species:Human"] = makePage([
+            Fixtures.character(id: 1)
+        ])
         
         // when
         await vm.loadFirstPage()
@@ -78,4 +87,3 @@ final class CharactersListViewModelTests: XCTestCase {
         XCTAssertEqual(repo.invokedGetCharactersParams.first?.species, "Human")
     }
 }
-

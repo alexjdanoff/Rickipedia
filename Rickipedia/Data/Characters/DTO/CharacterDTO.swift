@@ -2,8 +2,10 @@
 //  CharacterDTO.swift
 //  Rickipedia
 //
-//  Created by Alexandru Jdanov on 17/9/25.
+//  Created by Alexandru Jdanov on 23/9/25.
 //
+
+import Foundation
 
 struct CharacterDTO: Codable {
     let id: Int
@@ -11,12 +13,11 @@ struct CharacterDTO: Codable {
     let status: String
     let species: String
     let gender: String
-    let origin: LocationReferenceDTO
-    let location: LocationReferenceDTO
     let image: String
+    let origin: LocationDTO?
+    let location: LocationDTO?
 }
 
-struct LocationReferenceDTO: Codable {
+struct LocationDTO: Codable {
     let name: String
-    let url: String
 }

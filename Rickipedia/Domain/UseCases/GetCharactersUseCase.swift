@@ -7,12 +7,13 @@
 
 struct GetCharactersUseCase {
     private let repository: CharactersRepository
-    
+
     init(repository: CharactersRepository) {
         self.repository = repository
     }
-    
+
     func execute(page: Int, species: String? = nil) async throws -> [Character] {
-        try await repository.getCharacters(page: page, species: species)
+        let pageResult = try await repository.getCharacters(page: page, species: species)
+        return pageResult.results
     }
 }

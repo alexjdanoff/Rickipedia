@@ -19,3 +19,9 @@ struct Character: Identifiable, Equatable, Hashable {
 struct LocationReference: Equatable, Hashable {
     let name: String
 }
+
+extension Character {
+    var isPlaceholder: Bool {
+        imageURL.isEmpty && status.isEmpty && species.isEmpty && gender.isEmpty
+    }
+}

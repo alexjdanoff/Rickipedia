@@ -32,20 +32,14 @@ final class CharacterDetailsViewModel: ObservableObject {
             let details = try await getCharacterDetailsUseCase.execute(id: characterId)
             self.character = details
         } catch let error as AppError {
-            if characterIsPlaceholder {
+            if character.isPlaceholder {
                 self.errorMessage = error.localizedDescription
             }
         } catch {
-            if characterIsPlaceholder {
+            if character.isPlaceholder {
                 self.errorMessage = AppError.custom(error.localizedDescription).localizedDescription
             }
         }
-    }
-    
-    private var characterIsPlaceholder: Bool {
-        character.name.isEmpty &&
-        character.species.isEmpty &&
-        character.imageURL.isEmpty
     }
 }
 

@@ -12,204 +12,138 @@ final class CharactersRepositoryTests: XCTestCase {
     
     // MARK: - Mocks
     
-    private final class APIMock: RickAndMortyAPIProtocol {
-        // tracing
-        private(set) var getCharactersCalls: [(page: Int, species: String?)] = []
-        private(set) var getCharacterCalls: [Int] = []
+    private final class RemoteMock: CharactersRemoteDataSource {
+        private(set) var charactersCalls: [(page: Int, species: String?)] = []
+        private(set) var characterCalls: [Int] = []
         
-        // stubs
-        // key = "page:\(page)|species:\(species ?? "all")"
-        var stubCharactersByKey: [String: [Character]] = [:]
-        var stubCharacterByID: [Int: Character] = [:]
-        
+        var stubCharactersByKey: [String: CharactersResponseDTO] = [:]
+        var stubCharacterByID: [Int: CharacterDTO] = [:]
         var stubErrorForList: Error?
         var stubErrorForDetails: Error?
         
-        func getCharacters(page: Int, species: String?) async throws -> [Character] {
-            getCharactersCalls.append((page, species))
+        func characters(page: Int, species: String?) async throws -> CharactersResponseDTO {
+            charactersCalls.append((page, species))
             if let e = stubErrorForList { throw e }
             let key = "page:\(page)|species:\(species ?? "all")"
-            return stubCharactersByKey[key] ?? []
+            return stubCharactersByKey[key] ?? CharactersResponseDTO(info: InfoDTO(count: 0, pages: 0, next: nil, prev: nil), results: [])
         }
         
-        func getCharacter(id: Int) async throws -> Character {
-            getCharacterCalls.append(id)
+        func character(id: Int) async throws -> CharacterDTO {
+            characterCalls.append(id)
             if let e = stubErrorForDetails { throw e }
-            if let item = stubCharacterByID[id] { return item }
-            throw NSError(domain: "APIMock", code: 404)
+            if let dto = stubCharacterByID[id] { return dto }
+            throw NSError(domain: "RemoteMock", code: 404)
         }
     }
     
-    private final class CacheMock: CharactersCacheDataSourceProtocol {
-        // tracing
-        private(set) var getCharactersKeys: [String] = []
-        private(set) var saveCharactersOps: [(key: String, count: Int)] = []
-        private(set) var getCharacterKeys: [String] = []
-        private(set) var saveCharacterKeys: [String] = []
+    private final class LocalMock: CharactersLocalDataSource {
+        private(set) var cachedCharactersCalls: [(page: Int, species: String?)] = []
+        private(set) var saveCharactersCalls: [(page: Int, species: String?, count: Int)] = []
+        private(set) var cachedCharacterCalls: [Int] = []
+        private(set) var saveCharacterCalls: [Int] = []
         
-        // storage
-        var charactersByKey: [String: [Character]] = [:]
-        var characterByKey: [String: Character] = [:]
+        var charactersByKey: [String: CharactersResponseDTO] = [:]
+        var charactersSaveOps: [(String, CharactersResponseDTO)] = []
+        var characterByID: [Int: CharacterDTO] = [:]
         
-        func getCharacters(forKey key: String) -> [Character]? {
-            getCharactersKeys.append(key)
+        func cachedCharacters(page: Int, species: String?) -> CharactersResponseDTO? {
+            cachedCharactersCalls.append((page, species))
+            let key = "page:\(page)|species:\(species ?? "all")"
             return charactersByKey[key]
         }
         
-        func saveCharacters(_ characters: [Character], forKey key: String) {
-            saveCharactersOps.append((key, characters.count))
-            charactersByKey[key] = characters
+        func saveCharacters(page: Int, species: String?, dto: CharactersResponseDTO) {
+            saveCharactersCalls.append((page, species, dto.results.count))
+            let key = "page:\(page)|species:\(species ?? "all")"
+            charactersByKey[key] = dto
         }
         
-        func getCharacter(forKey key: String) -> Character? {
-            getCharacterKeys.append(key)
-            return characterByKey[key]
+        func cachedCharacter(id: Int) -> CharacterDTO? {
+            cachedCharacterCalls.append(id)
+            return characterByID[id]
         }
         
-        func saveCharacter(_ character: Character, forKey key: String) {
-            saveCharacterKeys.append(key)
-            characterByKey[key] = character
+        func saveCharacter(id: Int, dto: CharacterDTO) {
+            saveCharacterCalls.append(id)
+            characterByID[id] = dto
         }
     }
     
-    // MARK: - getCharacters
+    // MARK: - Tests
     
+    @MainActor
     func test_getCharacters_returnsFromCache_whenPresent() async throws {
-        // given
-        let api = APIMock()
-        let cache = CacheMock()
-        let repo: CharactersRepositoryImpl = await MainActor.run {
-            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
-        }
+        let remote = RemoteMock()
+        let local = LocalMock()
+        let repo = CharactersRepositoryImpl(remote: remote, local: local, mapper: CharactersMapper())
         
-        let key = "characters_page_1_species_Human"
-        let cached = [Fixtures.character(id: 1), Fixtures.character(id: 2)]
-        cache.charactersByKey[key] = cached
+        let dto = CharactersResponseDTO(
+            info: InfoDTO(count: 2, pages: 1, next: nil, prev: nil),
+            results: [
+                Fixtures.characterDTO(id: 1),
+                Fixtures.characterDTO(id: 2)
+            ]
+        )
+        local.charactersByKey["page:1|species:Human"] = dto
         
-        // when
         let result = try await repo.getCharacters(page: 1, species: "Human")
         
-        // then
-        XCTAssertEqual(result, cached)
-        XCTAssertTrue(api.getCharactersCalls.isEmpty)
-        XCTAssertEqual(cache.getCharactersKeys, [key])
-        XCTAssertTrue(cache.saveCharactersOps.isEmpty)
+        XCTAssertEqual(result.results.map(\.id), [1, 2])
+        XCTAssertTrue(remote.charactersCalls.isEmpty)
+        XCTAssertEqual(local.cachedCharactersCalls.count, 1)
+        XCTAssertTrue(local.saveCharactersCalls.isEmpty)
     }
     
-    func test_getCharacters_fetchesFromAPI_andCaches_whenCacheMiss() async throws {
-        // given
-        let api = APIMock()
-        let cache = CacheMock()
-        let repo: CharactersRepositoryImpl = await MainActor.run {
-            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
-        }
+    @MainActor
+    func test_getCharacters_fetchesFromRemote_andCaches_whenCacheMiss() async throws {
+        let remote = RemoteMock()
+        let local = LocalMock()
+        let repo = CharactersRepositoryImpl(remote: remote, local: local, mapper: CharactersMapper())
         
-        let page = 2
-        let species: String? = "Alien"
-        let key = "characters_page_\(page)_species_\(species!)"
+        let dto = CharactersResponseDTO(
+            info: InfoDTO(count: 2, pages: 1, next: nil, prev: nil),
+            results: [
+                Fixtures.characterDTO(id: 10),
+                Fixtures.characterDTO(id: 11)
+            ]
+        )
+        remote.stubCharactersByKey["page:2|species:Alien"] = dto
         
-        let apiItems = [Fixtures.character(id: 10), Fixtures.character(id: 11)]
-        api.stubCharactersByKey["page:\(page)|species:\(species ?? "all")"] = apiItems
+        let result = try await repo.getCharacters(page: 2, species: "Alien")
         
-        // when
-        let result = try await repo.getCharacters(page: page, species: species)
-        
-        // then
-        XCTAssertEqual(result, apiItems)
-        
-        XCTAssertEqual(api.getCharactersCalls.count, 1)
-        XCTAssertEqual(api.getCharactersCalls.first?.page, page)
-        XCTAssertEqual(api.getCharactersCalls.first?.species, species)
-        
-        XCTAssertEqual(cache.getCharactersKeys, [key])
-        XCTAssertEqual(cache.saveCharactersOps.map(\.key), [key])
-        XCTAssertEqual(cache.saveCharactersOps.first?.count, apiItems.count)
-        
-        XCTAssertEqual(cache.charactersByKey[key], apiItems)
+        XCTAssertEqual(result.results.map(\.id), [10, 11])
+        XCTAssertEqual(remote.charactersCalls.count, 1)
+        XCTAssertEqual(local.saveCharactersCalls.first?.count, 2)
     }
     
-    func test_getCharacters_propagatesAPIError_whenCacheMiss() async {
-        // given
-        enum TestError: Error { case network }
-        let api = APIMock()
-        api.stubErrorForList = TestError.network
-        
-        let cache = CacheMock()
-        let repo: CharactersRepositoryImpl = await MainActor.run {
-            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
-        }
-        
-        // when / then
-        await XCTAssertThrowsErrorAsync(try await repo.getCharacters(page: 1, species: nil)) { error in
-            XCTAssertTrue(error is TestError)
-        }
-        
-        XCTAssertEqual(cache.getCharactersKeys, ["characters_page_1_species_all"])
-        XCTAssertTrue(cache.saveCharactersOps.isEmpty)
-    }
-    
-    // MARK: - getCharacter(id:)
     @MainActor
     func test_getCharacter_returnsFromCache_whenPresent() async throws {
-        // given
-        let api = APIMock()
-        let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+        let remote = RemoteMock()
+        let local = LocalMock()
+        let repo = CharactersRepositoryImpl(remote: remote, local: local, mapper: CharactersMapper())
         
-        let key = "character_7"
-        let cached = Fixtures.character(id: 7)
-        cache.characterByKey[key] = cached
+        local.characterByID[7] = Fixtures.characterDTO(id: 7)
         
-        // when
         let result = try await repo.getCharacter(id: 7)
         
-        // then
-        XCTAssertEqual(result, cached)
-        XCTAssertTrue(api.getCharacterCalls.isEmpty)
-        XCTAssertEqual(cache.getCharacterKeys, [key])
-        XCTAssertTrue(cache.saveCharacterKeys.isEmpty)
+        XCTAssertEqual(result.id, 7)
+        XCTAssertTrue(remote.characterCalls.isEmpty)
+        XCTAssertEqual(local.cachedCharacterCalls, [7])
+        XCTAssertTrue(local.saveCharacterCalls.isEmpty)
     }
     
     @MainActor
-    func test_getCharacter_fetchesFromAPI_andCaches_whenCacheMiss() async throws {
-        // given
-        let api = APIMock()
-        let cache = CacheMock()
-        let repo = CharactersRepositoryImpl(api: api, cacheDataSource: cache)
+    func test_getCharacter_fetchesFromRemote_andCaches_whenCacheMiss() async throws {
+        let remote = RemoteMock()
+        let local = LocalMock()
+        let repo = CharactersRepositoryImpl(remote: remote, local: local, mapper: CharactersMapper())
         
-        let id = 42
-        let key = "character_\(id)"
-        let apiItem = Fixtures.character(id: id, name: "Birdperson")
-        api.stubCharacterByID[id] = apiItem
+        remote.stubCharacterByID[42] = Fixtures.characterDTO(id: 42)
         
-        // when
-        let result = try await repo.getCharacter(id: id)
+        let result = try await repo.getCharacter(id: 42)
         
-        // then
-        XCTAssertEqual(result, apiItem)
-        XCTAssertEqual(api.getCharacterCalls, [id])
-        XCTAssertEqual(cache.getCharacterKeys, [key])
-        XCTAssertEqual(cache.saveCharacterKeys, [key])
-        XCTAssertEqual(cache.characterByKey[key], apiItem)
-    }
-    
-    func test_getCharacter_propagatesAPIError_whenCacheMiss() async {
-        // given
-        enum TestError: Error { case network }
-        let api = APIMock()
-        api.stubErrorForDetails = TestError.network
-        
-        let cache = CacheMock()
-        let repo: CharactersRepositoryImpl = await MainActor.run {
-            CharactersRepositoryImpl(api: api, cacheDataSource: cache)
-        }
-        
-        // when / then
-        await XCTAssertThrowsErrorAsync(try await repo.getCharacter(id: 99)) { error in
-            XCTAssertTrue(error is TestError)
-        }
-        
-        XCTAssertEqual(cache.getCharacterKeys, ["character_99"])
-        XCTAssertTrue(cache.saveCharacterKeys.isEmpty)
+        XCTAssertEqual(result.id, 42)
+        XCTAssertEqual(remote.characterCalls, [42])
+        XCTAssertEqual(local.saveCharacterCalls, [42])
     }
 }

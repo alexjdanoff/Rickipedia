@@ -20,8 +20,11 @@ final class CharacterDetailsViewModelTests: XCTestCase {
         var stubbedCharacter: Character?
         var stubbedError: Error?
         
-        func getCharacters(page: Int, species: String?) async throws -> [Character] {
-            fatalError("Not needed")
+        func getCharacters(page: Int, species: String?) async throws -> CharactersPage {
+            return CharactersPage(
+                info: PageInfo(count: 0, pages: 0, next: nil, prev: nil),
+                results: []
+            )
         }
         
         func getCharacter(id: Int) async throws -> Character {
@@ -34,7 +37,7 @@ final class CharacterDetailsViewModelTests: XCTestCase {
             if let character = stubbedCharacter {
                 return character
             }
-            fatalError("stubbedCharacter or stubbedError must be set")
+            fatalError("stubbedCharacter или stubbedError должны быть заданы")
         }
     }
     

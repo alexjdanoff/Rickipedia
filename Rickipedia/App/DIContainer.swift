@@ -11,7 +11,6 @@ import Networking
 final class DIContainer {
     private let apiClient: APIClientProtocol
     private let cacheManager: CacheManagerProtocol
-    private let apiService: RickAndMortyAPIProtocol
     private let charactersRepository: CharactersRepository
 
     let getCharactersUseCase: GetCharactersUseCase
@@ -20,12 +19,15 @@ final class DIContainer {
     init() {
         apiClient = APIClient()
         cacheManager = CacheManager()
-        apiService = RickAndMortyAPI(apiClient: apiClient)
         
-        let cacheDataSource = CharactersCacheDataSource(cache: cacheManager)
+        let remoteDataSource = CharactersRemoteDataSourceImpl(client: apiClient)
+        let localDataSource = CharactersLocalDataSourceImpl(cache: cacheManager)
+        let mapper = CharactersMapper()
+        
         charactersRepository = CharactersRepositoryImpl(
-            api: apiService,
-            cacheDataSource: cacheDataSource
+            remote: remoteDataSource,
+            local: localDataSource,
+            mapper: mapper
         )
         
         getCharactersUseCase = GetCharactersUseCase(repository: charactersRepository)

@@ -15,25 +15,28 @@ final class CharactersRepositoryMock: CharactersRepository {
     
     // MARK: - Stubs
     // key = "page:\(page)|species:\(species ?? "nil")"
-    var stubCharactersByKey: [String: [Character]] = [:]
+    var stubCharactersByKey: [String: CharactersPage] = [:]
     var stubCharacterByID: [Int: Character] = [:]
     
     var stubErrorForGetCharacters: Error?
     var stubErrorForGetCharacter: Error?
 
     // MARK: - CharactersRepository
-    func getCharacters(page: Int, species: String?) async throws -> [Character] {
+    func getCharacters(page: Int, species: String?) async throws -> CharactersPage {
         invokedGetCharactersParams.append((page, species))
         
         if let error = stubErrorForGetCharacters {
             throw error
         }
         let key = "page:\(page)|species:\(species ?? "nil")"
-        if let items = stubCharactersByKey[key] {
-            return items
+        if let pageStub = stubCharactersByKey[key] {
+            return pageStub
         }
         
-        return []
+        return CharactersPage(
+            info: PageInfo(count: 0, pages: 0, next: nil, prev: nil),
+            results: []
+        )
     }
     
     func getCharacter(id: Int) async throws -> Character {
