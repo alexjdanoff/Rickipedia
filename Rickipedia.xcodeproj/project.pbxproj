@@ -11,6 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		186037932E8295250011144B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 18A946F22E7AC61300E1163C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18A946F92E7AC61300E1163C;
+			remoteInfo = Rickipedia;
+		};
 		18A947082E7AC61400E1163C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 18A946F22E7AC61300E1163C /* Project object */;
@@ -21,12 +28,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1860378F2E8295250011144B /* NetworkingSPMTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NetworkingSPMTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		188676972E81CCCD0037E5EA /* Rickipedia.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Rickipedia.xctestplan; sourceTree = "<group>"; };
 		18A946FA2E7AC61300E1163C /* Rickipedia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rickipedia.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		18A947072E7AC61400E1163C /* RickipediaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RickipediaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		186037902E8295250011144B /* NetworkingSPMTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NetworkingSPMTests;
+			sourceTree = "<group>";
+		};
 		18A946FC2E7AC61300E1163C /* Rickipedia */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Rickipedia;
@@ -40,6 +53,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1860378C2E8295250011144B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		18A946F72E7AC61300E1163C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -71,6 +91,7 @@
 				188676972E81CCCD0037E5EA /* Rickipedia.xctestplan */,
 				18A946FC2E7AC61300E1163C /* Rickipedia */,
 				18A9470A2E7AC61400E1163C /* RickipediaTests */,
+				186037902E8295250011144B /* NetworkingSPMTests */,
 				187168D02E7CBC98003DBFD8 /* Frameworks */,
 				18A946FB2E7AC61300E1163C /* Products */,
 			);
@@ -81,6 +102,7 @@
 			children = (
 				18A946FA2E7AC61300E1163C /* Rickipedia.app */,
 				18A947072E7AC61400E1163C /* RickipediaTests.xctest */,
+				1860378F2E8295250011144B /* NetworkingSPMTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -88,6 +110,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1860378E2E8295250011144B /* NetworkingSPMTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 186037972E8295250011144B /* Build configuration list for PBXNativeTarget "NetworkingSPMTests" */;
+			buildPhases = (
+				1860378B2E8295250011144B /* Sources */,
+				1860378C2E8295250011144B /* Frameworks */,
+				1860378D2E8295250011144B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				186037942E8295250011144B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				186037902E8295250011144B /* NetworkingSPMTests */,
+			);
+			name = NetworkingSPMTests;
+			packageProductDependencies = (
+			);
+			productName = NetworkingSPMTests;
+			productReference = 1860378F2E8295250011144B /* NetworkingSPMTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		18A946F92E7AC61300E1163C /* Rickipedia */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 18A9471B2E7AC61400E1163C /* Build configuration list for PBXNativeTarget "Rickipedia" */;
@@ -144,6 +189,10 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					1860378E2E8295250011144B = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 18A946F92E7AC61300E1163C;
+					};
 					18A946F92E7AC61300E1163C = {
 						CreatedOnToolsVersion = 26.0;
 					};
@@ -174,11 +223,19 @@
 			targets = (
 				18A946F92E7AC61300E1163C /* Rickipedia */,
 				18A947062E7AC61400E1163C /* RickipediaTests */,
+				1860378E2E8295250011144B /* NetworkingSPMTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1860378D2E8295250011144B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		18A946F82E7AC61300E1163C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -196,6 +253,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1860378B2E8295250011144B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		18A946F62E7AC61300E1163C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -213,6 +277,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		186037942E8295250011144B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18A946F92E7AC61300E1163C /* Rickipedia */;
+			targetProxy = 186037932E8295250011144B /* PBXContainerItemProxy */;
+		};
 		18A947092E7AC61400E1163C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 18A946F92E7AC61300E1163C /* Rickipedia */;
@@ -221,6 +290,69 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		186037952E8295250011144B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q4TW9Z2PKL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.NetworkingSPMTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rickipedia.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Rickipedia";
+			};
+			name = Debug;
+		};
+		186037962E8295250011144B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q4TW9Z2PKL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.NetworkingSPMTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rickipedia.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Rickipedia";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		18A947192E7AC61400E1163C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -493,6 +625,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		186037972E8295250011144B /* Build configuration list for PBXNativeTarget "NetworkingSPMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				186037952E8295250011144B /* Debug */,
+				186037962E8295250011144B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		18A946F52E7AC61300E1163C /* Build configuration list for PBXProject "Rickipedia" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -46,6 +46,17 @@
                ReferencedContainer = "container:Rickipedia.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1860378E2E8295250011144B"
+               BuildableName = "NetworkingSPMTests.xctest"
+               BlueprintName = "NetworkingSPMTests"
+               ReferencedContainer = "container:Rickipedia.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

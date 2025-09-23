@@ -24,6 +24,13 @@
         "identifier" : "18A947062E7AC61400E1163C",
         "name" : "RickipediaTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Rickipedia.xcodeproj",
+        "identifier" : "1860378E2E8295250011144B",
+        "name" : "NetworkingSPMTests"
+      }
     }
   ],
   "version" : 1

@@ -1,8 +1,8 @@
 //
 //  TestHelpers.swift
-//  RickipediaNetworking
+//  Rickipedia
 //
-//  Created by Alexandru Jdanov on 22/9/25.
+//  Created by Alexandru Jdanov on 23/9/25.
 //
 
 import Foundation
