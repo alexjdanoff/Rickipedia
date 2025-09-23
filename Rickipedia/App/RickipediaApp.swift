@@ -9,13 +9,16 @@ import SwiftUI
 
 @main
 struct RickipediaApp: App {
+    
     @StateObject private var coordinator = AppCoordinator(container: DIContainer())
-    private let imageCache = ImageCache()
+    
+    init() {
+        URLCacheConfigurator.configureShared()
+    }
     
     var body: some Scene {
         WindowGroup {
             RootView(coordinator: coordinator)
-                .environment(\.imageCache, imageCache)
         }
     }
 }

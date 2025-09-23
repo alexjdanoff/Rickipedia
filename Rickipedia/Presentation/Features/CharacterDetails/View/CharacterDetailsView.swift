@@ -43,7 +43,7 @@ struct CharacterDetailsView: View {
 private extension CharacterDetailsView {
     var characterImageView: some View {
         ZStack(alignment: .bottomTrailing) {
-            CachedAsyncImage(
+            AppAsyncImage(
                 url: URL(string: viewModel.character.imageURL),
                 size: CGSize(
                     width: UIScreen.main.bounds.width - 32,

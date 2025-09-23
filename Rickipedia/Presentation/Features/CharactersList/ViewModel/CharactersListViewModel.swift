@@ -21,6 +21,7 @@ final class CharactersListViewModel: ObservableObject {
     
     private var currentPage = 1
     private var canLoadMore = true
+    private var hasLoaded = false
     
     var filteredItems: [Character] {
         guard !searchQuery.isEmpty else { return items }
@@ -29,6 +30,12 @@ final class CharactersListViewModel: ObservableObject {
     
     init(getCharactersUseCase: GetCharactersUseCase) {
         self.getCharactersUseCase = getCharactersUseCase
+    }
+    
+    func ensureFirstLoad() async {
+        guard !hasLoaded else { return }
+        hasLoaded = true
+        await loadFirstPage()
     }
     
     func loadFirstPage() async {

@@ -46,7 +46,7 @@ struct CharactersListView: View {
             placement: .navigationBarDrawer(displayMode: .automatic)
         )
         .task {
-            await viewModel.loadFirstPage()
+            await viewModel.ensureFirstLoad()
         }
         .refreshable {
             await viewModel.loadFirstPage()
@@ -76,7 +76,7 @@ private extension CharactersListView {
             coordinator.push(.characterDetails(character))
         } label: {
             HStack(spacing: 12) {
-                CachedAsyncImage(
+                AppAsyncImage(
                     url: URL(string: character.imageURL)
                 )
                 
