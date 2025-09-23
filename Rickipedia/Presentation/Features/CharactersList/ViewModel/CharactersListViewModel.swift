@@ -76,12 +76,16 @@ final class CharactersListViewModel: ObservableObject {
                 }
                 currentPage = page
             }
-        } catch AppError.notFound {
-            canLoadMore = false
-        } catch let error as AppError {
-            errorMessage = error.localizedDescription
         } catch {
-            errorMessage = AppError.custom(error.localizedDescription).localizedDescription
+            if let appError = error as? AppError {
+                if case .notFound = appError {
+                    canLoadMore = false
+                } else {
+                    errorMessage = appError.localizedDescription
+                }
+            } else {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 }

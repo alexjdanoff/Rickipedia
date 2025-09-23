@@ -5,6 +5,8 @@
 //  Created by Alexandru Jdanov on 17/9/25.
 //
 
+import Foundation
+
 struct GetCharacterDetailsUseCase {
     private let repository: CharactersRepository
     
@@ -12,7 +14,13 @@ struct GetCharacterDetailsUseCase {
         self.repository = repository
     }
     
-    func execute(id: Int) async throws -> Character {
-        try await repository.getCharacter(id: id)
+    func execute(id: Int) async throws(AppError) -> Character {
+        do {
+            return try await repository.getCharacter(id: id)
+        } catch let error as AppError {
+            throw error
+        } catch {
+            throw AppError.custom(error.localizedDescription)
+        }
     }
 }

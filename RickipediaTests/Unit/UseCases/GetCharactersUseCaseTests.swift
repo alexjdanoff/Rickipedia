@@ -55,7 +55,7 @@ final class GetCharactersUseCaseTests: XCTestCase {
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await sut.execute(page: 1, species: nil)) { error in
-            XCTAssertTrue(error is TestError)
+            XCTAssertTrue(error is AppError)
         }
         
         XCTAssertEqual(repo.invokedGetCharactersParams.count, 1)

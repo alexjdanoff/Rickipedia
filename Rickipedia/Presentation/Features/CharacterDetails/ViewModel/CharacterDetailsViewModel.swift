@@ -31,13 +31,9 @@ final class CharacterDetailsViewModel: ObservableObject {
         do {
             let details = try await getCharacterDetailsUseCase.execute(id: characterId)
             self.character = details
-        } catch let error as AppError {
+        } catch let error {
             if character.isPlaceholder {
                 self.errorMessage = error.localizedDescription
-            }
-        } catch {
-            if character.isPlaceholder {
-                self.errorMessage = AppError.custom(error.localizedDescription).localizedDescription
             }
         }
     }

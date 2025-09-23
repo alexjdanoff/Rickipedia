@@ -47,7 +47,7 @@ final class GetCharacterDetailsUseCaseTests: XCTestCase {
         
         // when / then
         await XCTAssertThrowsErrorAsync(try await sut.execute(id: 42)) { error in
-            XCTAssertTrue(error is TestError)
+            XCTAssertTrue(error is AppError)
         }
         
         XCTAssertEqual(repo.invokedGetCharacterIDs, [42])
