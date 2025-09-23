@@ -8,7 +8,7 @@
 import SwiftUI
 
 private struct ThemeKey: EnvironmentKey {
-    static let defaultValue: Theme = .light
+    static let defaultValue = Theme()
 }
 
 extension EnvironmentValues {

@@ -125,5 +125,4 @@ private extension CharacterDetailsView {
     NavigationStack {
         CharacterDetailsView(viewModel: vm)
     }
-    .environment(\.theme, .light)
 }

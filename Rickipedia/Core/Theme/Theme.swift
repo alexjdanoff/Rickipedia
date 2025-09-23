@@ -8,34 +8,16 @@
 import SwiftUI
 
 struct Theme {
-    let background: Color
-    let row: Color
-    let card: Color
-    let textPrimary: Color
-    let textSecondary: Color
+    let background: Color = .Rickipedia.background
+    let row: Color = .Rickipedia.row
+    let card: Color = .Rickipedia.card
+    let textPrimary: Color = .Rickipedia.textPrimary
+    let textSecondary: Color = .Rickipedia.textSecondary
     
-    let brand = Color.Rickipedia.brand
-    let ink = Color.Rickipedia.ink
-    let accent = Color.Rickipedia.accent
-    let statusAlive = Color.Rickipedia.alive
-    let statusDead = Color.Rickipedia.dead
-    let statusUnknown = Color.Rickipedia.unknown
-}
-
-extension Theme {
-    static let light = Theme(
-        background: .Rickipedia.bg,
-        row: .Rickipedia.row,
-        card: .Rickipedia.card,
-        textPrimary: .Rickipedia.textPrimary,
-        textSecondary: .Rickipedia.textSecondary
-    )
-    
-    static let dark = Theme(
-        background: .Rickipedia.bgDark,
-        row: .Rickipedia.rowDark,
-        card: .Rickipedia.cardDark,
-        textPrimary: .Rickipedia.textPrimaryDark,
-        textSecondary: .Rickipedia.textSecondaryDark
-    )
+    let brand: Color = .Rickipedia.brand
+    let ink: Color = .Rickipedia.ink
+    let accent: Color = .Rickipedia.accent
+    let statusAlive: Color = .Rickipedia.alive
+    let statusDead: Color = .Rickipedia.dead
+    let statusUnknown: Color = .Rickipedia.unknown
 }

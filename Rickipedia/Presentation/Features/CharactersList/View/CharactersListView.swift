@@ -120,5 +120,4 @@ private extension CharactersListView {
             coordinator: coordinator
         )
     }
-    .environment(\.theme, .light)
 }

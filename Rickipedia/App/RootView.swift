@@ -16,7 +16,7 @@ struct RootView: View {
             coordinator.build(screen: .charactersList)
                 .navigationDestination(for: AppScreen.self, destination: coordinator.build)
         }
-        .environment(\.theme, scheme == .dark ? .dark : .light)
-        .tint((scheme == .dark ? Theme.dark : Theme.light).brand) 
+        .environment(\.theme, Theme())
+        .tint(Theme().brand)
     }
 }
